@@ -1,0 +1,32 @@
+// Prima schermata
+.hero { --velo: linear-gradient(90deg, rgba(15, 61, 49, .8) 0%, rgba(15, 61, 49, .55) 55%, rgba(15, 61, 49, .38) 100%);
+  min-height: min(44rem, 88vh); display: flex; align-items: center; padding: 4rem 0;
+  &__grid { display: grid; gap: 3rem; align-items: center; @media (min-width: 56rem) { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+  &__text { max-width: 48rem; }
+  &__lead { font-size: clamp(1.25rem, 2.2vw, 1.45rem); line-height: 1.55; max-width: 38rem; margin-top: 1.75rem; }
+  &__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+  &__leaf { display: none; justify-content: center; color: $carta; @media (min-width: 56rem) { display: flex; } } }
+@media (max-width: 40rem) { .hero__actions .btn { width: 100%; } }
+
+// Spazio
+.media__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem;
+  img { width: 100%; height: 100%; min-height: 12rem; object-fit: cover; border-radius: 1rem; }
+  img:first-child { grid-column: 1 / 3; aspect-ratio: 16 / 9; } }
+.media__placeholder { min-height: 24rem; border-radius: 1.5rem; overflow: hidden; display: flex; align-items: center; justify-content: center; --velo: rgba(15, 61, 49, .55); }
+.facts { margin-top: 1.75rem; display: grid; gap: .75rem;
+  li { display: flex; align-items: center; gap: .75rem; font-weight: 500;
+    &::before { content: ""; flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: $oro; } } }
+
+// Chi sono
+.portrait { display: flex; justify-content: center;
+  > img { width: min(21rem, 100%); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  &__placeholder { width: min(21rem, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; } }
+.role { margin-top: 1rem; font: 500 .8125rem/1.4 $sans; letter-spacing: .24em; text-transform: uppercase; color: $prugna; }
+
+// Contatti
+.contact { --velo: rgba(15, 61, 49, .74); padding: clamp(4rem, 9vw, 7rem) 0;
+  &__inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+  .foglia { color: $carta; }
+  h2 { font-size: clamp(2.6rem, 5vw, 3.75rem); }
+  .lead { max-width: 40rem; margin-top: 0; }
+  &__social { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; font-weight: 500; } }

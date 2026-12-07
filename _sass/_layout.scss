@@ -1,0 +1,44 @@
+.wrap { width: 100%; max-width: $max; margin: 0 auto; padding: 0 $gutter; }
+.wrap--narrow { max-width: 46rem; }
+
+.section { padding: clamp(4rem, 9vw, 7rem) 0; }
+.section--carta { background: $carta; }
+.section--menta { background: $menta; }
+.section--lilla { background: $lilla; }
+
+.split { display: grid; gap: 3rem; align-items: center;
+  @media (min-width: 56rem) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 4.5rem; } }
+.split--media { @media (min-width: 56rem) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.split--chi { @media (min-width: 56rem) { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+
+// Acquerello come fondo, con velo scuro per la leggibilità del testo
+.wc-verde, .wc-viola { position: relative; isolation: isolate; color: $carta; background-size: cover; background-position: center;
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--velo); } }
+.wc-verde { --velo: rgba(15, 61, 49, .7); background-image: url("../img/acquerello-verde.jpg"); }
+.wc-viola { --velo: rgba(75, 35, 128, .62); background-image: url("../img/acquerello-viola.jpg"); }
+
+// Intestazione
+.site-header { position: sticky; top: 0; z-index: 50; background: $carta; border-bottom: 1px solid $linea; }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; gap: 1rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .75rem; text-decoration: none;
+  span { font: 500 2rem/1 $serif; letter-spacing: -.01em; color: $bosco; } }
+.nav { display: flex; align-items: center; gap: 2rem;
+  a:not(.btn) { padding: .9rem .25rem; text-decoration: none; font-weight: 500; color: $bosco;
+    &:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+    &[aria-current] { color: $ginkgo; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } } }
+.menu-btn { display: none; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1rem; border: 0; border-radius: .75rem;
+  background: $menta; color: $bosco; font: 500 1rem $sans; cursor: pointer; }
+@media (max-width: 55.99rem) {
+  .js .menu-btn { display: inline-flex; }
+  .nav { width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 1rem; }
+  .js .nav { display: none; }
+  .js .nav.is-open { display: flex; }
+  .nav a:not(.btn) { padding: 1rem .25rem; border-top: 1px solid $linea; }
+  .nav .btn { margin-top: 1rem; }
+}
+
+// Piè di pagina
+.site-footer { background: $bosco; color: $carta; padding: 2.5rem 0; text-align: center; font-size: 1rem;
+  p + p { margin-top: .5rem; }
+  a { margin: 0 .75rem; }
+  &__note { max-width: 46rem; margin-left: auto; margin-right: auto; } }

@@ -1,0 +1,46 @@
+.eyebrow { font: 500 .8125rem/1.4 $sans; letter-spacing: .26em; text-transform: uppercase; margin-bottom: 1rem;
+  a { text-decoration: none; } }
+.eyebrow--verde { color: $ginkgo; }
+.eyebrow--viola { color: $prugna; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.75rem; border-radius: 999px;
+  background: $fucsia; color: #fff; font: 700 1.0625rem $sans; text-decoration: none; border: 2px solid $fucsia;
+  &:hover { background: #A81B6D; border-color: #A81B6D; } }
+.btn--ghost { background: transparent; color: $carta; border-color: $carta;
+  &:hover { background: rgba(255, 255, 255, .14); border-color: $carta; } }
+.btn--sm { min-height: 2.75rem; padding: 0 1.25rem; font-size: 1rem; }
+
+.lead { font-size: 1.25rem; line-height: 1.7; max-width: 38rem; margin-top: 1.5rem; }
+.link { font-weight: 700; color: $ginkgo; text-underline-offset: 5px; }
+
+.poem { background: $lilla; border-radius: 1.5rem; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.75rem, 4vw, 3rem);
+  p { font: 400 clamp(2.4rem, 4.2vw, 3.4rem)/1.12 $script; color: $prugna; } }
+.section--lilla .poem { background: #fff; }
+
+// Schede delle proposte
+.cards { display: grid; gap: 1.5rem; margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); }
+.card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: .9rem; padding: 2rem 1.75rem; border-radius: $raggio;
+  background: #fff; color: $bosco; overflow: hidden;
+  &::before { content: ""; display: block; width: 2.75rem; height: .25rem; border-radius: .125rem; background: $ginkgo; }
+  h3 a { text-decoration: none; }
+  p { font-size: 1.0625rem; line-height: 1.65; }
+  &__more { margin-top: auto; padding-top: .5rem; font-weight: 700; color: $ginkgo; text-underline-offset: 5px; } }
+.card--ginkgo::before { background: $ginkgo; }
+.card--oro::before { background: $oro; }
+.card--acqua::before { background: $acqua; }
+.card--prugna::before { background: $prugna; }
+.card--viola { color: $carta; background: url("../img/acquerello-viola.jpg") center / cover;
+  &::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(75, 35, 128, .62); }
+  &::before { background: $oro; }
+  .card__more { color: $carta; } }
+.card:focus-within { box-shadow: 0 0 0 3px $prugna; }
+
+// Pagine interne
+.page-hero { padding: clamp(4rem, 9vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  &__lead { font-size: 1.375rem; max-width: 40rem; margin-top: 1.25rem; } }
+.prose { font-size: 1.1875rem;
+  p { margin-top: 1.4rem; }
+  a:not(.btn) { color: $ginkgo; font-weight: 500; text-underline-offset: 4px; }
+  &__note { color: $testo-tenue; }
+  &__cta { margin-top: 2.5rem; } }
+.lead + p { margin-top: 1.25rem; }
