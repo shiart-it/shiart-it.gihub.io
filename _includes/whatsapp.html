@@ -1,0 +1,2 @@
+{%- comment -%} Uso: {% include whatsapp.html label="Scrivimi su WhatsApp" class="btn" %} {%- endcomment -%}
+<a class="{{ include.class | default: 'btn' }}" href="https://wa.me/{{ site.whatsapp }}?text={{ site.whatsapp_message | url_encode }}" rel="noopener">{{ include.label | default: "Scrivimi su WhatsApp" }}</a>

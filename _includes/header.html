@@ -1,0 +1,19 @@
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="ShiArt – torna alla home">
+      <img src="{{ '/assets/img/foglia-verde.png' | relative_url }}" width="34" height="43" alt="">
+      <span>ShiArt</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principale">
+      <span class="menu-btn__label">Menu</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="menu-principale" class="nav" aria-label="Principale">
+      {%- for l in site.data.navigation %}
+      <a href="{{ l.url | relative_url }}"{% if page.url == l.url %} aria-current="page"{% endif %}>{{ l.title }}</a>
+      {%- endfor %}
+      {% include whatsapp.html label="Scrivimi su WhatsApp" class="btn btn--sm" %}
+    </nav>
+  </div>
+</header>

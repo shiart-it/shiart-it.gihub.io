@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=' js';</script>
+{% seo %}
+<meta name="theme-color" content="#1B6B53">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/dm-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/fraunces-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthAndBeautyBusiness",
+  "name": {{ site.title | append: " – " | append: site.tagline | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "telephone": "+{{ site.whatsapp }}",
+  "founder": { "@type": "Person", "name": {{ site.author | jsonify }}, "jobTitle": {{ site.role | jsonify }} },
+  "address": { "@type": "PostalAddress", "addressLocality": {{ site.locality | jsonify }}, "addressRegion": {{ site.region | jsonify }}, "addressCountry": {{ site.country | jsonify }} },
+  "areaServed": [{{ site.locality | jsonify }}, {{ site.province | jsonify }}],
+  "sameAs": [
+    "https://www.facebook.com/{{ site.social.facebook }}"
+  ]
+}
+</script>
