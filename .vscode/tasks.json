@@ -19,7 +19,7 @@
       "group": "build"
     },
     {
-      "label": "Jekyll: serve (sandbox)",
+      "label": "Jekyll: run server (sandbox)",
       "type": "shell",
       "command": "./bin/jekyll-sandbox.sh",
       "isBackground": true,
