@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- assign h = site.data.home -%}
+
+<section class="hero wc-verde">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow">{{ h.hero.eyebrow }}</p>
+      <h1>{{ h.hero.title }}</h1>
+      <p class="hero__lead">{{ h.hero.text }}</p>
+      <p class="hero__actions">
+        {% include whatsapp.html label=h.hero.cta %}
+        <a class="btn btn--ghost" href="{{ h.hero.cta2_url }}">{{ h.hero.cta2_label }}</a>
+      </p>
+    </div>
+    <div class="hero__leaf">{% include foglia.html width=300 %}</div>
+  </div>
+</section>
+
+<section class="section section--carta" id="ascolto">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow eyebrow--verde">{{ h.ascolto.eyebrow }}</p>
+      <h2>{{ h.ascolto.title }}</h2>
+      {%- for p in h.ascolto.paragraphs %}
+      <p class="lead">{{ p }}</p>
+      {%- endfor %}
+    </div>
+    <blockquote class="poem"><p>{{ h.ascolto.poem }}</p></blockquote>
+  </div>
+</section>
+
+<section class="section section--menta" id="proposte">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--verde">{{ h.proposte.eyebrow }}</p>
+    <h2>{{ h.proposte.title }}</h2>
+    <div class="cards">
+      {%- assign proposte = site.proposte | sort: "order" -%}
+      {%- for p in proposte %}
+      <article class="card card--{{ p.accent | default: 'ginkgo' }}{% if p.style == 'viola' %} card--viola{% endif %}">
+        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+        <p>{{ p.lead }}</p>
+        <a class="card__more" href="{{ p.url | relative_url }}">{{ h.proposte.more }}<span class="sr-only">: {{ p.title }}</span></a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--carta" id="spazio">
+  <div class="wrap split split--media">
+    <div class="media">
+      {%- if h.spazio.images.size > 0 %}
+      <div class="media__grid">
+        {%- for img in h.spazio.images %}
+        <img src="{{ '/assets/img/' | append: img.file | relative_url }}" alt="{{ img.alt }}" loading="lazy">
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <div class="media__placeholder wc-verde" role="img" aria-label="Acquerello con foglia di ginkgo">
+        <img src="{{ '/assets/img/foglia-bianca.png' | relative_url }}" width="180" alt="">
+      </div>
+      {%- endif %}
+    </div>
+    <div>
+      <p class="eyebrow eyebrow--verde">{{ h.spazio.eyebrow }}</p>
+      <h2>{{ h.spazio.title }}</h2>
+      <p class="lead">{{ h.spazio.text }}</p>
+      <ul class="facts">
+        {%- for f in h.spazio.facts %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--lilla" id="chi-sono">
+  <div class="wrap split split--chi">
+    <div class="portrait">
+      {%- if h.chi.photo %}
+      <img src="{{ '/assets/img/' | append: h.chi.photo | relative_url }}" alt="{{ site.author }}" loading="lazy">
+      {%- else %}
+      <div class="portrait__placeholder wc-viola" role="img" aria-label="Acquerello con foglia di ginkgo">
+        <img src="{{ '/assets/img/foglia-bianca.png' | relative_url }}" width="90" alt="">
+      </div>
+      {%- endif %}
+    </div>
+    <div>
+      <p class="eyebrow eyebrow--viola">{{ h.chi.eyebrow }}</p>
+      <h2>{{ h.chi.title }}</h2>
+      <p class="role">{{ h.chi.role }}</p>
+      <p class="lead">{{ h.chi.text }}</p>
+      <p><a class="link" href="{{ '/chi-sono/' | relative_url }}">{{ h.chi.more }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="contact wc-verde" id="scrivimi">
+  <div class="wrap contact__inner">
+    {% include foglia.html width=56 %}
+    <h2>{{ h.contatti.title }}</h2>
+    <p class="lead">{{ h.contatti.text }}</p>
+    <p>{% include whatsapp.html label="Scrivimi su WhatsApp" %}</p>
+    <p class="contact__social">
+      <a href="https://www.facebook.com/{{ site.social.facebook }}" rel="noopener">Facebook · {{ site.social.facebook }}</a>
+    </p>
+  </div>
+</section>
