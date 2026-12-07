@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "env": {
+      "BUNDLE_PATH": "${workspaceFolder}/.gems",
+      "BUNDLE_USER_HOME": "${workspaceFolder}/.bundle-home",
+      "GEM_HOME": "${workspaceFolder}/.gems",
+      "GEM_PATH": "${workspaceFolder}/.gems",
+      "PATH": "${workspaceFolder}/.gems/bin:${env:PATH}",
+      "SRC": "${workspaceFolder}"
+    }
+  },
+  "tasks": [
+    {
+      "label": "Jekyll: install",
+      "type": "shell",
+      "command": "./bin/jekyll-install.sh",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Jekyll: serve (sandbox)",
+      "type": "shell",
+      "command": "./bin/jekyll-sandbox.sh",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Configuration file|Regenerating:",
+          "endsPattern": "Server running|done in"
+        }
+      },
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "group": "build"
+    },
+    {
+      "label": "Jekyll: open in browser",
+      "type": "shell",
+      "command": "open http://127.0.0.1:4000",
+      "problemMatcher": [],
+      "group": "build"
+    }
+  ]
+}

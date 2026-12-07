@@ -1,0 +1,7 @@
+{
+  "terminal.integrated.env.osx": {
+    "GEM_HOME": "${workspaceFolder}/.gems",
+    "BUNDLE_PATH": "${workspaceFolder}/.gems",
+    "PATH": "${workspaceFolder}/.gems/bin:${env:PATH}"
+  }
+}

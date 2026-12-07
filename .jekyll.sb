@@ -1,0 +1,26 @@
+(version 1)
+(allow default)
+
+;; Network: localhost only (server on 4000, livereload on 35729)
+(deny network*)
+(allow network* (local ip "localhost:*") (remote ip "localhost:*"))
+;; DNS lookups go through mDNSResponder; allow only that socket, not every unix socket
+(allow network-outbound (literal "/private/var/run/mDNSResponder"))
+
+;; Write: only project and temporary directories
+(deny file-write*)
+(allow file-write*
+  (subpath (param "PROJECT"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (literal "/dev/null")
+  (literal "/dev/tty")
+  (regex #"^/dev/ttys[0-9]+$"))
+
+;; Read: file contents under /Users and /Volumes are denied, except the project.
+;; Only file-read-data is denied: stat() on parent directories must keep working,
+;; otherwise getcwd/realpath (Ruby, Bundler) fail.
+(deny file-read-data
+  (subpath "/Users")
+  (subpath "/Volumes"))
+(allow file-read-data (subpath (param "PROJECT")))
