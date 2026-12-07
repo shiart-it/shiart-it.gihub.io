@@ -11,7 +11,6 @@ export PATH="$GEM_HOME/bin:$PATH"
 
 # Remove any previous installation (full clean reinstall)
 rm -rf Gemfile.lock
-rm -rf .bundle
 rm -rf .bundle-home
 rm -rf .gems
 rm -rf vendor

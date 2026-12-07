@@ -1,4 +1,5 @@
 _site/
+.bundle-home/
 .gems/
 .jekyll-cache/
 .jekyll-metadata
